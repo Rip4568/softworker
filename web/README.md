@@ -18,6 +18,17 @@ npm run dev
 
 Abra [http://localhost:3000](http://localhost:3000).
 
+## Variáveis de ambiente
+
+O arquivo [`.env.example`](/C:/Users/user/Desktop/work/code/softworker/web/.env.example) é opcional.
+Use-o apenas se quiser forçar manualmente o navegador usado na geração de PDF.
+
+Exemplo:
+
+```bash
+copy .env.example .env.local
+```
+
 ## Fluxo de desenvolvimento
 
 O editor oferece dois modos:
