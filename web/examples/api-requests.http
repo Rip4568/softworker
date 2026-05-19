@@ -1,0 +1,397 @@
+### Resume API Endpoints
+
+### Get API Info
+GET http://localhost:3000/api/resume
+Content-Type: application/json
+
+###
+
+### Get Supported Languages
+GET http://localhost:3000/api/resume/languages
+Content-Type: application/json
+
+###
+
+### Get Resume Schema
+GET http://localhost:3000/api/resume/schema
+Content-Type: application/json
+
+###
+
+### Validate Resume
+POST http://localhost:3000/api/resume
+Content-Type: application/json
+
+{
+  "language": "pt_BR",
+  "resume": {
+    "basics": {
+      "name": "João Silva",
+      "label": "Desenvolvedor Full Stack",
+      "email": "joao@example.com",
+      "phone": "+55 (11) 98765-4321",
+      "url": "https://joaosilva.dev",
+      "summary": "Desenvolvedor experiente em tecnologias modernas"
+    },
+    "work": [
+      {
+        "name": "Tech Company",
+        "position": "Senior Developer",
+        "startDate": "2021-01-01",
+        "endDate": "2024-01-01",
+        "summary": "Desenvolvimento de aplicações web e mobile"
+      }
+    ],
+    "education": [
+      {
+        "institution": "Universidade de São Paulo",
+        "area": "Ciência da Computação",
+        "studyType": "Bacharelado",
+        "startDate": "2016-01-01",
+        "endDate": "2020-12-31"
+      }
+    ]
+  }
+}
+
+###
+
+### Generate Resume Preview (HTML)
+POST http://localhost:3000/api/resume/preview
+Content-Type: application/json
+
+{
+  "language": "pt_BR",
+  "resume": {
+    "basics": {
+      "name": "João Silva",
+      "label": "Desenvolvedor Full Stack",
+      "email": "joao@example.com",
+      "phone": "+55 (11) 98765-4321"
+    }
+  }
+}
+
+###
+
+### Generate PDF (Portuguese)
+POST http://localhost:3000/api/resume/pdf
+Content-Type: application/json
+
+{
+  "language": "pt_BR",
+  "resume": {
+    "basics": {
+      "name": "João Silva",
+      "label": "Desenvolvedor Full Stack",
+      "email": "joao@example.com",
+      "phone": "+55 (11) 98765-4321",
+      "url": "https://joaosilva.dev",
+      "summary": "Desenvolvedor apaixonado por criar soluções escaláveis"
+    },
+    "work": [
+      {
+        "name": "Tech Company",
+        "position": "Senior Developer",
+        "startDate": "2021-01-01",
+        "endDate": "2024-01-01",
+        "summary": "Desenvolvimento de aplicações web e mobile",
+        "highlights": [
+          "Implementei arquitetura de microsserviços",
+          "Reduzi latência em 40%"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Universidade de São Paulo",
+        "area": "Ciência da Computação",
+        "studyType": "Bacharelado",
+        "startDate": "2016-01-01",
+        "endDate": "2020-12-31",
+        "score": "8.5/10"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Backend",
+        "keywords": ["Node.js", "Python", "PostgreSQL"]
+      },
+      {
+        "name": "Frontend",
+        "keywords": ["React", "TypeScript", "Next.js"]
+      }
+    ],
+    "languages": [
+      {
+        "language": "Português",
+        "fluency": "Nativo"
+      },
+      {
+        "language": "Inglês",
+        "fluency": "Fluente"
+      }
+    ]
+  }
+}
+
+###
+
+### Generate PDF (English)
+POST http://localhost:3000/api/resume/pdf
+Content-Type: application/json
+
+{
+  "language": "en_US",
+  "resume": {
+    "basics": {
+      "name": "John Silva",
+      "label": "Full Stack Developer",
+      "email": "john@example.com",
+      "phone": "+55 (11) 98765-4321",
+      "url": "https://johnsilva.dev",
+      "summary": "Passionate developer focused on building scalable solutions"
+    },
+    "work": [
+      {
+        "name": "Tech Company",
+        "position": "Senior Developer",
+        "startDate": "2021-01-01",
+        "endDate": "2024-01-01",
+        "summary": "Web and mobile application development",
+        "highlights": [
+          "Implemented microservices architecture",
+          "Reduced latency by 40%"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "University of São Paulo",
+        "area": "Computer Science",
+        "studyType": "Bachelor's Degree",
+        "startDate": "2016-01-01",
+        "endDate": "2020-12-31"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Backend",
+        "keywords": ["Node.js", "Python", "PostgreSQL"]
+      },
+      {
+        "name": "Frontend",
+        "keywords": ["React", "TypeScript", "Next.js"]
+      }
+    ],
+    "languages": [
+      {
+        "language": "Portuguese",
+        "fluency": "Native"
+      },
+      {
+        "language": "English",
+        "fluency": "Fluent"
+      }
+    ]
+  }
+}
+
+###
+
+### Complete Resume Example with All Sections
+POST http://localhost:3000/api/resume/pdf
+Content-Type: application/json
+
+{
+  "language": "pt_BR",
+  "resume": {
+    "basics": {
+      "name": "Maria Santos",
+      "label": "Engenheira de Software Senior",
+      "email": "maria.santos@example.com",
+      "phone": "+55 (21) 99999-8888",
+      "url": "https://mariasantos.dev",
+      "image": "https://example.com/profile.jpg",
+      "summary": "Engenheira de software com 10+ anos de experiência em desenvolvimento full stack",
+      "location": {
+        "address": "Rua das Flores, 123",
+        "postalCode": "20000-000",
+        "city": "Rio de Janeiro",
+        "region": "RJ",
+        "countryCode": "BR"
+      },
+      "profiles": [
+        {
+          "network": "LinkedIn",
+          "username": "mariasantos",
+          "url": "https://linkedin.com/in/mariasantos"
+        },
+        {
+          "network": "GitHub",
+          "username": "mariasantos",
+          "url": "https://github.com/mariasantos"
+        }
+      ]
+    },
+    "meta": {
+      "canonical": "https://example.com/resume",
+      "version": "1.0.0",
+      "lastModified": "2024-05-19"
+    },
+    "work": [
+      {
+        "name": "TechCorp Brasil",
+        "position": "Tech Lead",
+        "startDate": "2020-03-01",
+        "url": "https://techcorp.com.br",
+        "summary": "Liderança técnica de equipe de 8 desenvolvedores",
+        "highlights": [
+          "Implementei pipeline de CI/CD reduzindo deploy time em 60%",
+          "Arquitei sistema de processamento de dados em tempo real",
+          "Mentoria de 5 desenvolvedores juniores"
+        ]
+      },
+      {
+        "name": "StartUp XYZ",
+        "position": "Full Stack Developer",
+        "startDate": "2018-06-01",
+        "endDate": "2020-02-28",
+        "summary": "Desenvolvimento de plataforma SaaS",
+        "highlights": [
+          "Desenvolveu MVP em 3 meses",
+          "Escala de 100 para 10k usuários"
+        ]
+      }
+    ],
+    "volunteer": [
+      {
+        "organization": "CodeForGood",
+        "position": "Mentora",
+        "startDate": "2019-01-01",
+        "summary": "Mentoria em programação para mulheres carentes"
+      }
+    ],
+    "education": [
+      {
+        "institution": "Universidade Federal do Rio de Janeiro",
+        "area": "Engenharia de Software",
+        "studyType": "Mestrado",
+        "startDate": "2013-01-01",
+        "endDate": "2015-12-31",
+        "score": "9.2/10"
+      },
+      {
+        "institution": "Universidade Federal do Rio de Janeiro",
+        "area": "Ciência da Computação",
+        "studyType": "Bacharelado",
+        "startDate": "2009-01-01",
+        "endDate": "2012-12-31",
+        "score": "8.8/10"
+      }
+    ],
+    "awards": [
+      {
+        "title": "Melhor Tech Lead do Ano",
+        "date": "2023-12-15",
+        "awarder": "Tech Awards Brasil",
+        "summary": "Reconhecimento por liderança técnica excepcional"
+      }
+    ],
+    "certificates": [
+      {
+        "name": "AWS Certified Solutions Architect",
+        "date": "2022-06-15",
+        "issuer": "Amazon Web Services",
+        "url": "https://aws.amazon.com/certification"
+      },
+      {
+        "name": "Kubernetes for Developers",
+        "date": "2021-03-20",
+        "issuer": "Linux Academy",
+        "url": "https://linuxacademy.com"
+      }
+    ],
+    "publications": [
+      {
+        "name": "Escalando Arquiteturas Distribuídas",
+        "publisher": "Tech Magazine Brasil",
+        "releaseDate": "2023-05-01",
+        "url": "https://techmagazine.com.br/articles/...",
+        "summary": "Artigo sobre best practices em arquitetura distribuída"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Backend",
+        "level": "Expert",
+        "keywords": ["Node.js", "Python", "Java", "Go"]
+      },
+      {
+        "name": "Frontend",
+        "level": "Advanced",
+        "keywords": ["React", "TypeScript", "Next.js", "Vue.js"]
+      },
+      {
+        "name": "DevOps & Cloud",
+        "level": "Advanced",
+        "keywords": ["AWS", "Docker", "Kubernetes", "CI/CD"]
+      },
+      {
+        "name": "Databases",
+        "level": "Advanced",
+        "keywords": ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch"]
+      }
+    ],
+    "languages": [
+      {
+        "language": "Português",
+        "fluency": "Nativo"
+      },
+      {
+        "language": "Inglês",
+        "fluency": "Fluente"
+      },
+      {
+        "language": "Espanhol",
+        "fluency": "Intermediário"
+      }
+    ],
+    "interests": [
+      {
+        "name": "Open Source",
+        "keywords": ["Contribuições regulares ao GitHub", "Mentoria em projetos open source"]
+      },
+      {
+        "name": "Inovação Tecnológica",
+        "keywords": ["Machine Learning", "Cloud Computing", "DevOps"]
+      }
+    ],
+    "projects": [
+      {
+        "name": "DataFlow Platform",
+        "description": "Plataforma de processamento de dados em tempo real",
+        "startDate": "2021-01-01",
+        "endDate": "2023-12-31",
+        "url": "https://github.com/example/dataflow",
+        "highlights": [
+          "Processamento de 1M+ eventos por segundo",
+          "Arquitetura em Kubernetes",
+          "API REST e WebSocket"
+        ],
+        "keywords": ["Go", "Kubernetes", "gRPC", "Protocol Buffers"],
+        "roles": ["Arquiteta", "Tech Lead"],
+        "entity": "TechCorp Brasil",
+        "type": "Produto"
+      }
+    ],
+    "references": [
+      {
+        "name": "Dr. João Costa",
+        "reference": "VP Engineering na TechCorp Brasil"
+      }
+    ]
+  }
+}
+
+###
