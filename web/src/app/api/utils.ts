@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
 import { type ZodError } from 'zod'
 
 export function createJsonResponse<T>(data: T, status = 200) {

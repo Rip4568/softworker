@@ -101,6 +101,12 @@ O editor web permite:
 - acompanhar a pré-visualização do PDF lado a lado
 - baixar o JSON ou o PDF gerado
 
+### 4. Usar a API REST
+
+O servidor web expõe uma API REST pública em `http://localhost:3000/api`. Use-a para integrar geração de currículos em outros sistemas, scripts ou agentes de IA.
+
+Veja a seção de API no [`web/README.md`](./web/README.md) para a lista completa de endpoints.
+
 ### 4. Checks úteis antes de abrir PR
 
 Frontend:
